@@ -10,16 +10,17 @@
         {
             static void Main(string[] args)
             {
-                DateTime LancamentoBoleto = DateTime.Now;
+                Order order = new Order
+                {
+                    Id = 1800,
+                    MomentoPedido = DateTime.Now,
+                    Status = OrderStatus.Enviado
+                };
 
-                DateTime VencimentoBoleto = LancamentoBoleto.AddDays(7);
+                Console.WriteLine(order);
 
-                if(LancamentoBoleto <= VencimentoBoleto) {
-                   Console.WriteLine("Boleto Valido"); 
-                } else {
-                    Console.WriteLine("Vencido");
-                }
-                
+                string txt = OrderStatus.Enviado.ToString();
+                Console.WriteLine(txt);
             }
         }
     }
